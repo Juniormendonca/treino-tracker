@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR" style="background:#0c0c0e;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c0c0e">
+<title>Treino Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark !important; }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #0c0c0e !important; color: #ececec !important; font-family: 'DM Sans', sans-serif; min-height: 100vh; -webkit-text-size-adjust: 100%; }
+  body { padding: 28px 16px 80px; }
+  header { text-align: center; margin-bottom: 32px; }
+  h1 { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; letter-spacing: 6px; color: #fff; }
+  .subtitle { font-size: 0.72rem; letter-spacing: 2px; color: #555; text-transform: uppercase; margin-top: 4px; }
+  .tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+  .tab { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 2px; padding: 10px 24px; border-radius: 40px; border: 1px solid #2a2a2a; background: #1a1a1a; color: #666; cursor: pointer; -webkit-appearance: none; transition: all 0.2s; }
+  .tab.active-a { background: #ff6b35; color: #fff; border-color: #ff6b35; }
+  .tab.active-b { background: #4ecdc4; color: #0c0c0e; border-color: #4ecdc4; }
+  .tab.active-c { background: #ffe66d; color: #0c0c0e; border-color: #ffe66d; }
+  .tab.active-d { background: #a8e6cf; color: #0c0c0e; border-color: #a8e6cf; }
+  .panel { display: none; max-width: 720px; margin: 0 auto; }
+  .panel.active { display: block; }
+  .panel-title { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 3px; color: #666; text-transform: uppercase; margin-bottom: 20px; text-align: center; }
+  .section { margin-bottom: 20px; }
+  .section-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 2.5px; color: #666; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #1e1e1e; }
+  .ex-card { background: #131316; border: 1px solid #1e1e22; border-radius: 12px; margin-bottom: 8px; overflow: hidden; }
+  .ex-top { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 12px 14px 8px; }
+  .ex-name { font-size: 0.88rem; font-weight: 500; color: #ececec; }
+  .series-pill { font-size: 0.7rem; font-weight: 600; padding: 3px 9px; border-radius: 20px; white-space: nowrap; }
+  .pill-a { background: rgba(255,107,53,0.12); color: #ff6b35; }
+  .pill-b { background: rgba(78,205,196,0.12); color: #4ecdc4; }
+  .pill-c { background: rgba(255,230,109,0.12); color: #ffe66d; }
+  .pill-d { background: rgba(168,230,207,0.12); color: #a8e6cf; }
+  .input-row { display: flex; align-items: center; gap: 8px; padding: 0 14px 12px; }
+  .weight-input { width: 80px; background: #1a1a1e !important; border: 1px solid #2a2a2e; border-radius: 8px; color: #ececec !important; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600; padding: 7px 10px; text-align: center; outline: none; -webkit-appearance: none; appearance: none; transition: border-color 0.2s; }
+  .weight-input::placeholder { color: #333; }
+  .weight-input:focus { border-color: #444; }
+  .kg-label { font-size: 0.72rem; color: #555; margin-right: 4px; }
+  .save-btn { font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: none; cursor: pointer; -webkit-appearance: none; transition: all 0.15s; letter-spacing: 0.5px; }
+  .save-btn-a { background: rgba(255,107,53,0.2); color: #ff6b35; }
+  .save-btn-b { background: rgba(78,205,196,0.2); color: #4ecdc4; }
+  .save-btn-c { background: rgba(255,230,109,0.2); color: #ffe66d; }
+  .save-btn-d { background: rgba(168,230,207,0.2); color: #a8e6cf; }
+  .history { border-top: 1px solid #1e1e22; padding: 10px 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .history-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1.5px; color: #444; width: 100%; margin-bottom: 2px; }
+  .hist-entry { display: flex; flex-direction: column; align-items: center; background: #1a1a1e; border: 1px solid #252528; border-radius: 8px; padding: 6px 10px; min-width: 58px; position: relative; }
+  .hist-entry.latest { border-color: #383838; }
+  .hist-kg { font-size: 0.85rem; font-weight: 700; color: #ececec; }
+  .hist-date { font-size: 0.6rem; color: #555; margin-top: 2px; }
+  .hist-delete { position: absolute; top: -5px; right: -5px; width: 16px; height: 16px; background: #2a2a2e; border: none; border-radius: 50%; color: #555; font-size: 0.6rem; cursor: pointer; display: none; align-items: center; justify-content: center; }
+  .hist-entry:hover .hist-delete { display: flex; }
+  .arrow { color: #333; font-size: 0.8rem; align-self: center; }
+  .sync-bar { text-align: center; font-size: 0.68rem; color: #444; margin-bottom: 16px; letter-spacing: 1px; }
+  .sync-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #3ecf6a; margin-right: 5px; vertical-align: middle; }
+  .sync-dot.offline { background: #ff6b6b; }
+  .clear-btn { display: block; margin: 32px auto 0; padding: 10px 28px; background: transparent; border: 1px solid #222; border-radius: 40px; color: #444; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; letter-spacing: 1px; cursor: pointer; -webkit-appearance: none; }
+  .tip { text-align: center; font-size: 0.7rem; color: #444; margin-top: 12px; }
+  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #1e1e22; border: 1px solid #2a2a2e; color: #3ecf6a; font-size: 0.78rem; letter-spacing: 1px; padding: 10px 20px; border-radius: 40px; opacity: 0; transition: opacity 0.3s; pointer-events: none; white-space: nowrap; z-index: 999; }
+  .toast.show { opacity: 1; }
+  .toast.error { color: #ff6b6b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Treino Tracker</h1>
+  <div class="subtitle">Histórico na nuvem ☁️</div>
+</header>
+<div class="sync-bar" id="syncBar">
+  <span class="sync-dot" id="syncDot"></span>
+  <span id="syncText">Conectando...</span>
+</div>
+<div class="tabs">
+  <button class="tab active-a" onclick="switchTab('a',this)">Treino A</button>
+  <button class="tab" onclick="switchTab('b',this)">Treino B</button>
+  <button class="tab" onclick="switchTab('c',this)">Treino C</button>
+  <button class="tab" onclick="switchTab('d',this)">Treino D</button>
+</div>
+<!-- TREINO A -->
+<div class="panel active" id="panel-a">
+  <div class="panel-title">Peito · Costas · Bíceps · Tríceps</div>
+  <div class="section"><div class="section-label">Peito</div>
+    <div id="a-supino-maq" class="ex-card"></div>
+    <div id="a-supino-inc" class="ex-card"></div>
+    <div id="a-peck" class="ex-card"></div>
+  </div>
+  <div class="section"><div class="section-label">Costas</div>
+    <div id="a-pux-frente" class="ex-card"></div>
+    <div id="a-puxador" class="ex-card"></div>
+    <div id="a-crux-inv" class="ex-card"></div>
+  </div>
+  <div class="section"><div class="section-label">Bíceps</div>
+    <div id="a-rosca-scott" class="ex-card"></div>
+  </div>
+  <div class="section"><div class="section-label">Tríceps</div>
+    <div id="a-tri-corda" class="ex-card"></div>
+  </div>
+</div>
+<!-- TREINO B -->
+<div class="panel" id="panel-b">
+  <div class="panel-title">Peito · Costas · Bíceps · Tríceps</div>
+  <div class="section"><div class="section-label">Peito</div>
+    <div id="b-crux-cross" class="ex-card"></div>
+    <div id="b-flexao" class="ex-card"></div>
+  </div>
+  <div class="section"><div class="section-label">Costas</div>
+    <div id="b-pulldown" class="ex-card"></div>
+    <div id="b-remada-maq" class="ex-card"></div>
+    <div id="b-remada-baixa" class="ex-card"></div>
+  </div>
+  <div class="section"><div class="section-label">Bíceps</div>
+    <div id="b-rosca-alt" class="ex-card"></div>
+    <div id="b-rosca-scott" class="ex-card"></div>
+    <div id="b-rosca-mart" class="ex-card"></div>
+  </div>
+  <div class="section"><div class="section-label">Tríceps</div>
+    <div id="b-tri-testa" class="ex-card"></div>
+  </div>
+</div>
+<!-- TREINO C -->
+<div class="panel" id="panel-c">
+  <div class="panel-title">Ombros · Abdômen</div>
+  <div class="section"><div class="section-label">Ombros</div>
+    <div id="c-desenv" class="ex-card"></div>
+    <div id="c-elev-lat" class="ex-card"></div>
+    <div id="c-elev-front" class="ex-card"></div>
+    <div id="c-encolh" class="ex-card"></div>
+    <div id="c-manguito" class="ex-card"></div>
+  </div>
+  <div class="section"><div class="section-label">Abdômen</div>
+    <div id="c-abd-maq" class="ex-card"></div>
+    <div id="c-prancha" class="ex-card"></div>
+  </div>
+</div>
+<!-- TREINO D -->
+<div class="panel" id="panel-d">
+  <div class="panel-title">Pernas · Abdômen</div>
+  <div class="section"><div class="section-label">Pernas</div>
+    <div id="d-leg" class="ex-card"></div>
+    <div id="d-agach" class="ex-card"></div>
+    <div id="d-ext" class="ex-card"></div>
+    <div id="d-flex" class="ex-card"></div>
+    <div id="d-adut" class="ex-card"></div>
+    <div id="d-abdut" class="ex-card"></div>
+    <div id="d-pelv" class="ex-card"></div>
+    <div id="d-pant" class="ex-card"></div>
+  </div>
+  <div class="section"><div class="section-label">Abdômen</div>
+    <div id="d-abd-maq" class="ex-card"></div>
+    <div id="d-prancha" class="ex-card"></div>
+  </div>
+</div>
+<button class="clear-btn" onclick="clearAll()">Limpar todo o histórico</button>
+<p class="tip">Dados salvos na nuvem — acessíveis de qualquer dispositivo</p>
+<div class="toast" id="toast"></div>
+<script>
+const SUPABASE_URL = 'https://fyfklnzryoklqjyvahos.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_qeltHsJeLaO7hFlNWQLa9w_-qDbSFg2';
+const EXERCISES = {
+  'a-supino-maq':   { name: 'Supino Máquina',       series: '15/12/12/10',     tab: 'a', unit: 'kg' },
+  'a-supino-inc':   { name: 'Supino Inclinado',      series: '15/12/12/10',     tab: 'a', unit: 'kg' },
+  'a-peck':         { name: 'Peck Deck',              series: '15/12/12/10',     tab: 'a', unit: 'kg' },
+  'a-pux-frente':   { name: 'Puxador Frente',         series: '15/12/12/10',     tab: 'a', unit: 'kg' },
+  'a-puxador':      { name: 'Puxador',                series: '15/12/12/10',     tab: 'a', unit: 'kg' },
+  'a-crux-inv':     { name: 'Crucifixo Inverso',      series: '15/12/12/10',     tab: 'a', unit: 'kg' },
+  'a-rosca-scott':  { name: 'Rosca Scott',            series: '4x12 a 15',       tab: 'a', unit: 'kg' },
+  'a-tri-corda':    { name: 'Tríceps Corda',          series: '4x12 a 15',       tab: 'a', unit: 'kg' },
+  'b-crux-cross':   { name: 'Crucifixo Cross',        series: '15/12/12/10',     tab: 'b', unit: 'kg' },
+  'b-flexao':       { name: 'Flexão',                 series: '4x Falha',        tab: 'b', unit: 'rep' },
+  'b-pulldown':     { name: 'Pull Down (Banco B)',    series: '4x15',            tab: 'b', unit: 'kg' },
+  'b-remada-maq':   { name: 'Remada Máquina',         series: '15/12/12/10',     tab: 'b', unit: 'kg' },
+  'b-remada-baixa': { name: 'Remada Baixa (Banco B)', series: '15/12/12/10',     tab: 'b', unit: 'kg' },
+  'b-rosca-alt':    { name: 'Rosca Alternada',        series: '4x20',            tab: 'b', unit: 'kg' },
+  'b-rosca-scott':  { name: 'Rosca Scott',            series: '4x12 a 15',       tab: 'b', unit: 'kg' },
+  'b-rosca-mart':   { name: 'Rosca Martelo',          series: '4x12 a 15',       tab: 'b', unit: 'kg' },
+  'b-tri-testa':    { name: 'Tríceps Testa',          series: '4x12',            tab: 'b', unit: 'kg' },
+  'c-desenv':       { name: 'Desenvolvimento',        series: '20/15/12/10/10',  tab: 'c', unit: 'kg' },
+  'c-elev-lat':     { name: 'Elevação Lateral',       series: '15/12/12/18',     tab: 'c', unit: 'kg' },
+  'c-elev-front':   { name: 'Elevação Frontal',       series: '15/12/12/18',     tab: 'c', unit: 'kg' },
+  'c-encolh':       { name: 'Encolhimento (Banco)',   series: '3x12',            tab: 'c', unit: 'kg' },
+  'c-manguito':     { name: 'Manguito (Cross Inv.)',  series: '15/12/12/10',     tab: 'c', unit: 'kg' },
+  'c-abd-maq':      { name: 'Abdômen Máquina',        series: '20/15/12/10/8/6', tab: 'c', unit: 'kg' },
+  'c-prancha':      { name: 'Prancha',                series: '3x 45-60 seg',    tab: 'c', unit: 'seg' },
+  'd-leg':          { name: 'Leg Press',              series: '15/12/10/10',     tab: 'd', unit: 'kg' },
+  'd-agach':        { name: 'Agachamento',            series: '15/12/10/10',     tab: 'd', unit: 'kg' },
+  'd-ext':          { name: 'Extensora',              series: '20/15/12/10/8',   tab: 'd', unit: 'kg' },
+  'd-flex':         { name: 'Flexora',                series: '20/15/12/10/8',   tab: 'd', unit: 'kg' },
+  'd-adut':         { name: 'Adutora',                series: '4x15',            tab: 'd', unit: 'kg' },
+  'd-abdut':        { name: 'Abdutora',               series: '4x15',            tab: 'd', unit: 'kg' },
+  'd-pelv':         { name: 'Elevação Pélvica',       series: '3x15 a 20',       tab: 'd', unit: 'kg' },
+  'd-pant':         { name: 'Panturrilha Máquina',    series: '4x15 a 20',       tab: 'd', unit: 'kg' },
+  'd-abd-maq':      { name: 'Abdômen Máquina',        series: '20/15/12/10/8/6', tab: 'd', unit: 'kg' },
+  'd-prancha':      { name: 'Prancha',                series: '3x 45-60 seg',    tab: 'd', unit: 'seg' },
+};
+let cache = {};
+async function apiFetch(path, options = {}) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    ...options,
+    headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'return=representation', ...options.headers }
+  });
+  if (!res.ok) throw new Error(await res.text());
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+async function loadAll() {
+  try {
+    const rows = await apiFetch('pesos?order=data.asc');
+    cache = {};
+    rows.forEach(r => {
+      if (!cache[r.exercicio]) cache[r.exercicio] = [];
+      cache[r.exercicio].push({ id: r.id, weight: r.peso, date: r.data, unit: r.unidade });
+    });
+    setSyncStatus(true);
+  } catch(e) {
+    setSyncStatus(false);
+  }
+  Object.keys(EXERCISES).forEach(renderCard);
+}
+function setSyncStatus(online) {
+  document.getElementById('syncDot').className = 'sync-dot' + (online ? '' : ' offline');
+  document.getElementById('syncText').textContent = online ? 'Sincronizado na nuvem' : 'Sem conexão';
+}
+function formatDate(iso) {
+  const [y,m,d] = iso.split('-');
+  return `${d}/${m}/${String(y).slice(2)}`;
+}
+function todayISO() { return new Date().toISOString().split('T')[0]; }
+let toastTimer;
+function showToast(msg, error=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (error ? ' error' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.className = 'toast', 2200);
+}
+function renderCard(key) {
+  const ex = EXERCISES[key];
+  const tab = ex.tab;
+  const entries = cache[key] || [];
+  const card = document.getElementById(key);
+  if (!card) return;
+  const histHTML = entries.length ? `<div class="history"><div class="history-label">Evolução</div>${entries.map((e,i) => `<div class="hist-entry ${i===entries.length-1?'latest':''}"><span class="hist-kg">${e.weight}${ex.unit}</span><span class="hist-date">${formatDate(e.date)}</span><button class="hist-delete" onclick="deleteEntry('${key}','${e.id}',${i})">✕</button></div>${i<entries.length-1?'<span class="arrow">›</span>':''}`).join('')}</div>` : '';
+  card.innerHTML = `<div class="ex-top"><span class="ex-name">${ex.name}</span><span class="series-pill pill-${tab}">${ex.series}</span></div><div class="input-row"><input class="weight-input" id="inp-${key}" type="number" min="0" placeholder="—"><span class="kg-label">${ex.unit}</span><button class="save-btn save-btn-${tab}" onclick="recordWeight('${key}')">Gravar</button></div>${histHTML}`;
+}
+async function recordWeight(key) {
+  const inp = document.getElementById('inp-'+key);
+  const val = parseFloat(inp.value);
+  if (!inp.value || isNaN(val) || val <= 0) { inp.style.borderColor='#ff4444'; setTimeout(()=>inp.style.borderColor='',1000); return; }
+  const ex = EXERCISES[key];
+  const today = todayISO();
+  const entries = cache[key] || [];
+  const last = entries[entries.length-1];
+  if (last && last.date === today) {
+    try {
+      await apiFetch(`pesos?id=eq.${last.id}`, { method: 'PATCH', body: JSON.stringify({ peso: val }) });
+      last.weight = val; inp.value = ''; renderCard(key); showToast('✓ Peso atualizado!');
+    } catch(e) { showToast('Erro ao salvar', true); }
+  } else {
+    try {
+      const res = await apiFetch('pesos', { method: 'POST', body: JSON.stringify({ exercicio: key, peso: val, unidade: ex.unit, data: today }) });
+      if (!cache[key]) cache[key] = [];
+      cache[key].push({ id: res[0].id, weight: val, date: today, unit: ex.unit });
+      inp.value = ''; renderCard(key); showToast('✓ Peso gravado!');
+    } catch(e) { showToast('Erro ao salvar', true); }
+  }
+}
+async function deleteEntry(key, id, index) {
+  if (!confirm('Remover este registro?')) return;
+  try {
+    await apiFetch(`pesos?id=eq.${id}`, { method: 'DELETE' });
+    cache[key].splice(index, 1); renderCard(key); showToast('Registro removido');
+  } catch(e) { showToast('Erro ao remover', true); }
+}
+function switchTab(t, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b => b.className = 'tab');
+  document.getElementById('panel-'+t).classList.add('active');
+  btn.classList.add('active-'+t);
+}
+async function clearAll() {
+  if (!confirm('Apagar TODO o histórico da nuvem? Não pode ser desfeito.')) return;
+  try {
+    await apiFetch('pesos?id=neq.00000000-0000-0000-0000-000000000000', { method: 'DELETE' });
+    cache = {}; Object.keys(EXERCISES).forEach(renderCard); showToast('Histórico apagado');
+  } catch(e) { showToast('Erro ao apagar', true); }
+}
+Object.keys(EXERCISES).forEach(renderCard);
+loadAll();
+</script>
+</body>
+</html>
